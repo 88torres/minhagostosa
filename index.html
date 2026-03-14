@@ -206,17 +206,17 @@ const messages=[
 ]
 
 /* lógica atualizar todo dia 10h */
+const messageStart = new Date("2026-03-14T10:00:00");
+
 function getMessageIndex(){
-const now=new Date()
-const start=new Date(now)
-start.setHours(10,0,0,0)
+  const now = new Date();
 
-if(now < start){
-start.setDate(start.getDate()-1)
-}
+  if (now < messageStart) {
+    return 0;
+  }
 
-const diff=Math.floor((now-start)/86400000)
-return Math.abs(diff)%messages.length
+  const diffDays = Math.floor((now - messageStart) / 86400000);
+  return diffDays % messages.length;
 }
 
 const index=getMessageIndex()
